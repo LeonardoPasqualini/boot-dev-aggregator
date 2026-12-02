@@ -1,19 +1,14 @@
 import { handlerAgg } from "./commands/agg.js";
 import { CommandsRegistry, registerCommand, runCommand } from "./commands/commandHandler.js";
 import { handlerAddFeed, handlerFeeds } from "./commands/feeds.js";
+import { handlerFollow } from "./commands/follow.js";
+import { handlerFollowing } from "./commands/following.js";
 import { handlerLogin } from "./commands/login.js";
 import { handlerRegister, handlerReset, handlerUsers } from "./commands/users.js";
 
 
 async function main() {
-  const commands: CommandsRegistry = {}
-  registerCommand(commands, "login", handlerLogin);
-  registerCommand(commands, "register", handlerRegister);
-  registerCommand(commands, "reset", handlerReset);
-  registerCommand(commands, "users", handlerUsers);
-  registerCommand(commands, "agg", handlerAgg);
-  registerCommand(commands, "addfeed", handlerAddFeed);
-  registerCommand(commands, "feeds", handlerFeeds);
+  const commands = initializeCommands();
   
   const cleanArgs = process.argv.slice(2)
 
@@ -33,6 +28,20 @@ async function main() {
   }
   process.exit(0);
 
+}
+function initializeCommands() {
+  const commands: CommandsRegistry = {}
+  registerCommand(commands, "login", handlerLogin);
+  registerCommand(commands, "register", handlerRegister);
+  registerCommand(commands, "reset", handlerReset);
+  registerCommand(commands, "users", handlerUsers);
+  registerCommand(commands, "agg", handlerAgg);
+  registerCommand(commands, "addfeed", handlerAddFeed);
+  registerCommand(commands, "feeds", handlerFeeds);
+  registerCommand(commands, "follow", handlerFollow);
+  registerCommand(commands, "following", handlerFollowing);
+  
+  return commands;
 }
 
 main();

@@ -21,3 +21,13 @@ export async function listFeeds() {
 
   return result;
 }
+
+export async function findFeedByUrl(url: string) {
+  const [result] = await db.select().from(feeds).where(eq(feeds.url, url));
+  return result;
+}
+
+export async function findFeedById(feedId: string) {
+  const [result] = await db.select().from(feeds).where(eq(feeds.id, feedId));
+  return result;
+}

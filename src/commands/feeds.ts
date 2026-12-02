@@ -1,4 +1,5 @@
 import { readConfig } from "../config.js";
+import { createFeedFollow } from "../lib/db/queries/feedFollows.js";
 import { createFeed, listFeeds } from "../lib/db/queries/feeds.js";
 import { getUser } from "../lib/db/queries/users.js";
 import { printFeed } from "../printFeed.js";
@@ -26,6 +27,9 @@ export async function handlerAddFeed(cmdName: string, ...args: string[]) {
   const user = await getUser(currentUserName);
   if(!user) throw new Error("user not found");
   const feed = await createFeed(name, url, user.id)
+  if(!feed) throw new Error("feed could not be created");
+  const feedFollow = await createFeedFollow(user.id, feed.id);
+  if(!feedFollow) throw new Error("Could not follow own feed");
   console.log(`${name} has been created succeffully`)
   printFeed(feed, user)
 }

@@ -15,6 +15,20 @@
       "when": 1795517264758,
       "tag": "0001_majestic_living_mummy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796204734519,
+      "tag": "0002_normal_nico_minoru",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796208516143,
+      "tag": "0003_wandering_orphan",
+      "breakpoints": true
     }
   ]
 }
