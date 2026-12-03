@@ -4,6 +4,8 @@ import { handlerAddFeed, handlerFeeds } from "./commands/feeds.js";
 import { handlerFollow } from "./commands/follow.js";
 import { handlerFollowing } from "./commands/following.js";
 import { handlerLogin } from "./commands/login.js";
+import { middlewareLoggedIn } from "./commands/middleware/loggedIn.js";
+import { handlerUnfollow } from "./commands/unfollow.js";
 import { handlerRegister, handlerReset, handlerUsers } from "./commands/users.js";
 
 
@@ -36,10 +38,11 @@ function initializeCommands() {
   registerCommand(commands, "reset", handlerReset);
   registerCommand(commands, "users", handlerUsers);
   registerCommand(commands, "agg", handlerAgg);
-  registerCommand(commands, "addfeed", handlerAddFeed);
+  registerCommand(commands, "addfeed", middlewareLoggedIn(handlerAddFeed));
   registerCommand(commands, "feeds", handlerFeeds);
-  registerCommand(commands, "follow", handlerFollow);
-  registerCommand(commands, "following", handlerFollowing);
+  registerCommand(commands, "follow", middlewareLoggedIn(handlerFollow));
+  registerCommand(commands, "following", middlewareLoggedIn(handlerFollowing));
+  registerCommand(commands, "unfollow", middlewareLoggedIn(handlerUnfollow));
   
   return commands;
 }

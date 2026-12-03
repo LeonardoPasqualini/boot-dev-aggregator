@@ -4,19 +4,6 @@ import { feedFollows, feeds, users } from "../schema.js";
 import { getUser } from "./users.js";
 
 export async function createFeedFollow(userId: string, feedId: string) {
-  const [exist] = await db.select()
-      .from(feedFollows)
-      .innerJoin(feeds, eq(feedFollows.feed_id, feeds.id))
-      .innerJoin( users, eq(feedFollows.user_id, users.id))
-      .where(
-        and(
-          eq(feedFollows.feed_id, userId), 
-          eq(feedFollows.user_id, feedId),
-        ),
-      )
-  console.log(exist)
-  console.log("User ID: ", userId);
-  console.log("feed ID: ", feedId);
   const [newFeedFollow] = await db.insert(feedFollows).values({
     user_id: userId,
     feed_id: feedId
@@ -57,4 +44,14 @@ export async function getFeedFollowsForUser(username: string) {
   )
 
   return result;
+}
+
+export async function deleteFeedFollow(userId: string, feedId: string) {
+  await db.delete(feedFollows)
+            .where(
+              and(
+                eq(feedFollows.feed_id, feedId), 
+                eq(feedFollows.user_id, userId),
+              ),
+            );
 }
