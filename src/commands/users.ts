@@ -4,7 +4,7 @@ import { createUser, deleteUsersData, getUsers } from "../lib/db/queries/users.j
 
 export async function handlerRegister(cmdName: string, ...args: string[]) {
   if(args.length === 0) {
-    throw new Error("register command expect a single argument, the username");
+    throw new Error(`usage: ${cmdName} <username>`);
   }
   const username = args[0]
   if( typeof username !== "string" ) {

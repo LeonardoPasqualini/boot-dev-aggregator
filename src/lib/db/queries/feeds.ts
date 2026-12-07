@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "../index.js";
-import { feeds, users } from "../schema.js";
+import { Feed, feeds, users } from "../schema.js";
 
 
 export async function createFeed(name: string, url: string, user_id: string) {
@@ -30,4 +30,22 @@ export async function findFeedByUrl(url: string) {
 export async function findFeedById(feedId: string) {
   const [result] = await db.select().from(feeds).where(eq(feeds.id, feedId));
   return result;
+}
+
+export async function updateFeed(feed: Feed) {
+  await db.update(feeds).set(
+    {
+      last_fetched_at: feed.last_fetched_at,
+      updatedAt: feed.updatedAt
+    })
+    .where(eq(feeds.id, feed.id));
+}
+
+export async function getNextFeedToFetch() {
+  const [feed] = await db
+    .select()
+    .from(feeds)
+    .orderBy(sql`${feeds.last_fetched_at} ASC NULLS FIRST`)
+    .limit(1);
+  return feed;
 }

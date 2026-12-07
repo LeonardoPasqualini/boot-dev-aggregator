@@ -5,7 +5,7 @@ import { User } from "../lib/db/schema.js";
 
 export async function handlerFollow(cmdName: string, user: User, ...args: string[]) { 
   if(args.length === 0) {
-    throw new Error("follow command expect a single argument, the feed's url");
+    throw new Error(`usage: ${cmdName} <feed_url>`);
   }
   const url = args[0];
 

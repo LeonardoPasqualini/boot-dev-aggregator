@@ -6,7 +6,7 @@ import { printFeed } from "../printFeed.js";
 
 export async function handlerAddFeed(cmdName: string, user: User, ...args: string[]) {
   if(args.length < 2) {
-    throw new Error("addfeed command expect a two argument, the feed's name and url");
+    throw new Error(`usage: ${cmdName} <feed_name> <feed_url>`);
   }
 
   const name = args[0]

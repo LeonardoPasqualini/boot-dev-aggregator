@@ -25,7 +25,8 @@ export const feeds = pgTable("feeds", {
   url: text("url").notNull().unique(),
   user_id: uuid("user_id")
     .references(() => users.id, { onDelete: 'cascade'})
-    .notNull()
+    .notNull(),
+  last_fetched_at: timestamp("last_fetched_at")
 })
 
 export const feedFollows = pgTable("feed_follows", {
