@@ -1,6 +1,7 @@
 
 import { fetchFeed } from "../fetchFeed.js"
 import { findFeedById, getNextFeedToFetch, updateFeed } from "../lib/db/queries/feeds.js"
+import { createPost } from "../lib/db/queries/posts.js";
 
 export async function handlerAgg(cmdName: string, ...args: string[]) {
   if(args.length !== 1) {
@@ -50,11 +51,16 @@ async function scrapeFeeds() {
  
   const fetchedFeed = await fetchFeed(nextFeed.url)
   markFeedFetched(nextFeed.id);
-  console.log(`* ${nextFeed.url}`)
+
   for(let item of fetchedFeed.channel.item) {
-    console.log("-\t", item.title);
+    createPost({
+      url: item.link,
+      title: item.title,
+      description: item.description,
+      publishedAt: parseDate(item.pubDate),
+      feedId: nextFeed.id,
+    })
   }
-  console.log()
 }
 
 function parseDuration(durationStr: string) {
@@ -78,4 +84,14 @@ function parseDuration(durationStr: string) {
       throw new Error(`accepted magnetudes: ms, s, m, h`);
     
   }
+}
+
+function parseDate(strDate: string): Date | null {
+  const date = new Date(strDate);
+
+  if(Number.isNaN(date.getTime())){
+    return null;
+  }
+
+  return date;
 }
